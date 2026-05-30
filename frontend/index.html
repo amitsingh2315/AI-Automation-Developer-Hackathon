@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prospect Research Agent</title>
+    <meta
+      name="description"
+      content="Turn company websites into sales-ready prospect intelligence with Groq AI."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Prospect Research Agent home">
+          <span class="brand-mark">P</span>
+          <span>Prospect<span>OS</span></span>
+        </a>
+        <div class="topbar-status">
+          <span class="status-dot"></span>
+          Groq enrichment pipeline
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">AI prospect intelligence</p>
+            <h1>Research companies.<br /><span>Start warmer conversations.</span></h1>
+            <p class="hero-description">
+              Turn a batch of websites into sales-ready company profiles with
+              smart scraping and Groq-powered enrichment.
+            </p>
+            <div class="hero-stats">
+              <div><strong>9</strong><span>enrichment fields</span></div>
+              <div><strong>3</strong><span>scraping strategies</span></div>
+              <div><strong>1</strong><span>focused workflow</span></div>
+            </div>
+          </div>
+
+          <div class="input-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">New research run</p>
+                <h2>Add company websites</h2>
+              </div>
+              <span id="urlCount" class="count-pill">0 URLs</span>
+            </div>
+            <label class="sr-only" for="urlInput">Company website URLs</label>
+            <textarea
+              id="urlInput"
+              rows="8"
+              placeholder="stripe.com&#10;notion.so&#10;linear.app"
+              spellcheck="false"
+            ></textarea>
+            <div class="input-note">
+              <span>One URL per line</span>
+              <span>Up to 20 websites per run</span>
+            </div>
+            <button id="researchButton" class="primary-button" type="button">
+              <span>Research prospects</span>
+              <span class="button-arrow">-&gt;</span>
+            </button>
+            <p id="inputError" class="error-message" role="alert"></p>
+          </div>
+        </section>
+
+        <section id="runSection" class="run-section hidden" aria-live="polite">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Live pipeline</p>
+              <h2>Research in progress</h2>
+            </div>
+            <div class="export-buttons">
+              <a id="jsonExport" class="secondary-button disabled" href="#">Export JSON</a>
+              <a id="csvExport" class="secondary-button disabled" href="#">Export CSV</a>
+            </div>
+          </div>
+          <div class="progress-card">
+            <div class="progress-copy">
+              <span id="progressLabel">Preparing research run...</span>
+              <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress-track">
+              <span id="progressBar"></span>
+            </div>
+          </div>
+          <div id="resultsGrid" class="results-grid"></div>
+        </section>
+      </main>
+
+      <footer>
+        <span>ProspectOS</span>
+        <span>Built for focused B2B discovery</span>
+      </footer>
+    </div>
+
+    <template id="resultTemplate">
+      <article class="result-card">
+        <div class="result-header">
+          <div>
+            <p class="result-url"></p>
+            <h3 class="result-title">Queued for research</h3>
+          </div>
+          <span class="record-status queued">Queued</span>
+        </div>
+        <div class="loading-block">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="profile-content hidden">
+          <div class="profile-grid">
+            <div><span>Core service</span><p data-field="core_service"></p></div>
+            <div><span>Target customer</span><p data-field="target_customer"></p></div>
+            <div><span>Probable pain point</span><p data-field="probable_pain_point"></p></div>
+            <div><span>Contact</span><p data-field="contact"></p></div>
+          </div>
+          <div class="outreach-box">
+            <span>Personalized outreach opener</span>
+            <p data-field="outreach_opener"></p>
+          </div>
+        </div>
+        <p class="record-error hidden"></p>
+      </article>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
